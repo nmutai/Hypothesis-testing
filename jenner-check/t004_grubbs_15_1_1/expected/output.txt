@@ -1,0 +1,7 @@
+                                                      Grubbs' Test               09:36 Wednesday, December 2, 2026     1
+
+         Test Statistic g_A    p-value A    Test Statistic g_B    p-value B    Test Statistic g_C    p-value C
+         ------------------    ---------    ------------------    ---------    ------------------    ---------
+
+               2.39027           0.1962           1.94109           0.4285           2.39027           0.0981
+

@@ -1,0 +1,175 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname c '.';
+NOTE: Library C assigned path=..
+3          /* Data/malfunction.txt from this repo, inlined so the bundle is self-contained */
+4          data c.malfunction;
+5           infile datalines dsd truncover;
+6           input no company :$20. malfunction;
+7           datalines;
+48         ;
+49         run;
+NOTE: DATA C.MALFUNCTION
+
+NOTE: Processing inline DATALINES (40 lines)
+
+NOTE: The data set C.MALFUNCTION has 40 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+50         data malfunction; set c.malfunction; run;
+NOTE: DATA WORK.MALFUNCTION
+
+
+NOTE: There were 40 observations read from the data set C.MALFUNCTION.
+NOTE: The data set WORK.MALFUNCTION has 40 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51
+52         *************************************************;
+53         * Statistical Hypothesis Testing with SAS and R *;
+54         * by Dirk Taeger and Sonja Kuhnt                *;
+55         * (c) John Wiley & Sons, Ltd                    *;
+56         *                                               *;
+57         * Test 14.3.1: Large sample test on the         *;
+58         *              odds ratio                       *;
+59         *************************************************;
+60
+61         * Sort the dataset in the right order;
+62         proc sort data=malfunction;
+63          by company descending malfunction;
+64         run;
+NOTE: PROC SORT data=WORK.MALFUNCTION
+
+NOTE: There were 40 observations read from the data set WORK.MALFUNCTION.
+NOTE: The data set WORK.MALFUNCTION has 40 observations and 3 variables.
+NOTE: PROC SORT statement used.
+65
+66         * Use proc freq to get the counts saved into freq_table;
+67         proc freq order=data;
+68          tables company*malfunction /out=freq_table;
+69         run;
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.FREQ_TABLE has 4 observations and 4 variables.
+NOTE: PROC FREQ statement used.
+70
+71         * Get the counts out of freq_table;
+72         data n11 n12 n21 n22;
+73          set freq_table;
+74          if company='A' and malfunction=1 then do;
+75             keep count; output n11;
+76          end;
+77          if company='A' and malfunction=0 then do;
+78             keep count; output n12;
+79          end;
+80          if company='B' and malfunction=1 then do;
+81             keep count; output n21;
+82          end;
+83          if company='B' and malfunction=0 then do;
+84             keep count; output n22;
+85          end;
+86         run;
+NOTE: DATA WORK.N11 WORK.N12 WORK.N21 WORK.N22
+
+NOTE: Multi-output DATA step splits stream into: n11 n12 n21 n22
+
+NOTE: There were 4 observations read from the data set WORK.FREQ_TABLE.
+NOTE: The data set WORK.N11 has 1 observations and 1 variables.
+NOTE: The data set WORK.N12 has 1 observations and 1 variables.
+NOTE: The data set WORK.N21 has 1 observations and 1 variables.
+NOTE: The data set WORK.N22 has 1 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+87
+88         * Rename counts;
+89          data n11; set n11; rename count=n11; run;
+NOTE: DATA WORK.N11
+
+
+NOTE: There were 1 observations read from the data set WORK.N11.
+NOTE: The data set WORK.N11 has 1 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90          data n12; set n12; rename count=n12; run;
+NOTE: DATA WORK.N12
+
+
+NOTE: There were 1 observations read from the data set WORK.N12.
+NOTE: The data set WORK.N12 has 1 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+91          data n21; set n21; rename count=n21; run;
+NOTE: DATA WORK.N21
+
+
+NOTE: There were 1 observations read from the data set WORK.N21.
+NOTE: The data set WORK.N21 has 1 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+92          data n22; set n22; rename count=n22; run;
+NOTE: DATA WORK.N22
+
+
+NOTE: There were 1 observations read from the data set WORK.N22.
+NOTE: The data set WORK.N22 has 1 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+93
+94         * Merge counts together and calculate test statistic;
+95         data or_table;
+96          merge n11 n12 n21 n22;
+97
+98          * Calculate the Odds Ratio;
+99          OR=(n11*n22)/(n12*n21);
+100
+101         * Calculate the standard deviation of ln(OR);
+102         SD=sqrt(1/n11+1/n12+1/n22+1/n21);
+103
+104         * Calculate test statistic;
+105         z=log(OR)/SD;
+106
+107         * Calculate p-values;
+108         p_value_A=2*probnorm(-abs(z));
+109         p_value_B=1-probnorm(z);
+110         p_value_C=probnorm(z);
+111        run;
+NOTE: DATA WORK.OR_TABLE
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 1 observations read from the data set WORK.N11.
+NOTE: There were 1 observations read from the data set WORK.N12.
+NOTE: There were 1 observations read from the data set WORK.N21.
+NOTE: There were 1 observations read from the data set WORK.N22.
+NOTE: The data set WORK.OR_TABLE has 1 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112
+113        * Output results;
+114        proc print split='*' noobs;
+115         var OR z p_value_A p_value_B p_value_C;
+116         label OR='Odds Ratio*----------'
+117               z='Test Statistic*--------------'
+118               p_value_A='p-value A*---------'
+119        	   p_value_B='p-value B*---------'
+120        	   p_value_C='p-value C*---------';
+121         title 'Test on a Odds Ratio';
+122        run;
+NOTE: PROC PRINT data=WORK.OR_TABLE
+
+NOTE: PROC PRINT completed: 1 observations printed, 5 variables
+
+NOTE: There were 1 observations read from the data set WORK.OR_TABLE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+123
+124
+125

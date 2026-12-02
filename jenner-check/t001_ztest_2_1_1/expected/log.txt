@@ -1,0 +1,91 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname c '.';
+NOTE: Library C assigned path=..
+3          /* Data/blood_pressure.txt from this repo, inlined so the bundle is self-contained */
+4          data c.blood_pressure;
+5           infile datalines dsd truncover;
+6           input no status mmhg;
+7           datalines;
+63         ;
+64         run;
+NOTE: DATA C.BLOOD_PRESSURE
+
+NOTE: Processing inline DATALINES (55 lines)
+
+NOTE: The data set C.BLOOD_PRESSURE has 55 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+65         data blood_pressure; set c.blood_pressure; run;
+NOTE: DATA WORK.BLOOD_PRESSURE
+
+
+NOTE: There were 55 observations read from the data set C.BLOOD_PRESSURE.
+NOTE: The data set WORK.BLOOD_PRESSURE has 55 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66
+67         *************************************************;
+68         * Statistical Hypothesis Testing with SAS and R *;
+69         * by Dirk Taeger and Sonja Kuhnt                *;
+70         * (c) John Wiley & Sons, Ltd                    *;
+71         *                                               *;
+72         * Test 2.1.1: z-test                            *;
+73         *************************************************;
+74
+75         data blood_pressure;
+76          set c.blood_pressure;
+77         run;
+NOTE: DATA WORK.BLOOD_PRESSURE
+
+
+NOTE: There were 55 observations read from the data set C.BLOOD_PRESSURE.
+NOTE: The data set WORK.BLOOD_PRESSURE has 55 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+78
+79         * Calculate sample mean and total sample size;
+80         proc means data=blood_pressure mean std;
+81          var mmhg;
+82          output out=ztest01 mean=meanvalue n=n_total;
+83         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.ZTEST01 has 1 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+84
+85         * Calculate test-statistic and p-values;
+86         data ztest02;
+87          set ztest01;
+88          format p_value_A p_value_B p_value_C pvalue.;
+89          mu0=140;    * Set mean value under the null hypothesis;
+90          sigma=20;   * Set known sigma;
+91          z=sqrt(n_total)*(meanvalue-mu0)/sigma;
+92
+93          p_value_A=2*probnorm(-abs(z));
+94          p_value_B=1-probnorm(z);
+95          p_value_C=probnorm(z);
+96         run;
+NOTE: DATA WORK.ZTEST02
+
+
+NOTE: There were 1 observations read from the data set WORK.ZTEST01.
+NOTE: The data set WORK.ZTEST02 has 1 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+97
+98         * Output results;
+99         proc print;
+100         var z p_value_A p_value_B p_value_C ;
+101        run;
+NOTE: PROC PRINT data=WORK.ZTEST02
+
+NOTE: PROC PRINT completed: 1 observations printed, 4 variables
+
+NOTE: There were 1 observations read from the data set WORK.ZTEST02.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

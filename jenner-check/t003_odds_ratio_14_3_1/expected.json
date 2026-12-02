@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02T09:37:10.530046Z",
+  "_captured_run_id": "r_87bec5a6688f4a8b9ec4f0cf481df959",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.MALFUNCTION has 40 observations and 3 variables.",
+    "NOTE: PROC SORT data=WORK.MALFUNCTION",
+    "NOTE: PROC SORT statement used.",
+    "NOTE: PROC FREQ"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,47 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname c '.';
+NOTE: Library C assigned path=..
+3          /* Data/crop.txt from this repo, inlined so the bundle is self-contained */
+4          data c.crop;
+5           infile datalines dsd truncover;
+6           input no kg house fertiliser;
+7           datalines;
+23         ;
+24         run;
+NOTE: DATA C.CROP
+
+NOTE: Processing inline DATALINES (15 lines)
+
+NOTE: The data set C.CROP has 15 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25         data crop; set c.crop; run;
+NOTE: DATA WORK.CROP
+
+
+NOTE: There were 15 observations read from the data set C.CROP.
+NOTE: The data set WORK.CROP has 15 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         *************************************************;
+28         * Statistical Hypothesis Testing with SAS and R *;
+29         * by Dirk Taeger and Sonja Kuhnt                *;
+30         * (c) John Wiley & Sons, Ltd                    *;
+31         *                                               *;
+32         * Test 17.1.2: Two-way ANOVA                    *;
+33         *************************************************;
+34          proc anova data= crop;
+35               class house fertiliser;
+36               model kg =  house fertiliser;
+37          run;
+38          quit;
+NOTE: PROC ANOVA data=WORK.CROP
+
+39
+40
+NOTE: ODS plot written: ./ods_output/anova_boxplot.svg
+NOTE: ODS plot written: ./ods_output/anova_diagnostics.svg

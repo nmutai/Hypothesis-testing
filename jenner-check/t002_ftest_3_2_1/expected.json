@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02T09:37:10.528314Z",
+  "_captured_run_id": "r_71a0546cdcc64ea0bb7167e9299fea14",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.BLOOD_PRESSURE has 55 observations and 3 variables.",
+    "NOTE: PROC TTEST data=WORK.BLOOD_PRESSURE",
+    "NOTE: PROC TTEST ODS Graphics generated.",
+    "NOTE: PROC TTEST statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,59 @@
+                                                   The Jenner System             09:36 Wednesday, December 2, 2026     1
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  height   weight
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     height          20   172.80000    12.46722        3456   143.00000   197.00000
+                     weight          20    65.50000    13.81647        1310    29.00000    93.00000
+
+
+                                        Pearson Correlation Coefficients, N = 20
+                                              Prob > |r| under H0: Rho=0
+
+                                                         height        weight
+
+                                           height       1.00000       0.61262
+                                                                       0.0041
+
+                                           weight       0.61262       1.00000
+                                                         0.0041
+
+                                                   The Jenner System             09:36 Wednesday, December 2, 2026     2
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  height   weight
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     height          20   172.80000    12.46722        3456   143.00000   197.00000
+                     weight          20    65.50000    13.81647        1310    29.00000    93.00000
+
+
+                                        Pearson Correlation Coefficients, N = 20
+                                              Prob > |r| under H0: Rho=0
+
+                                                         height        weight
+
+                                           height       1.00000       0.61262
+                                                                       0.0041
+
+                                           weight       0.61262       1.00000
+                                                         0.0041
+
+
+                                           Pearson Correlation Statistics (Fisher's z Transformation)
+
+                                                                                                                  95% Confidence H0:Rho=Rho0
+Variable  With Variable         N  Sample Correlation  Fisher's z  Bias Adjustment  Correlation Estimate     Lower     Upper      Rho0   p Value
+--------  -------------  --------  ------------------  ----------  ---------------  --------------------  --------  --------  --------  --------
+height    weight               20             0.61262     0.71311          0.01612               0.60245   0.21807   0.82502   0.50000    0.5345

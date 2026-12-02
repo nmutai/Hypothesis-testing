@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_regression_16_2_1",
+  "source_file": "SAS/Test_16.2.1.sas",
+  "source_blob_sha": "51b7729ae881f1dbaee66290de3b3ea0a3fa3f86",
+  "source_commit": "d822c36994e00a8e497520ff7e5a4aaaea555418",
+  "notes": "regression coefficient test (Test 16.2.1), students inlined; script.sas is the original, autoexec.sas adds libname c and the Data/*.txt rows"
+}

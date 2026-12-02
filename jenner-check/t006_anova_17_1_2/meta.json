@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_anova_17_1_2",
+  "source_file": "SAS/Test_17.1.2.sas",
+  "source_blob_sha": "050d4a1531d049fce859546f7147c1e6c2b912c2",
+  "source_commit": "d822c36994e00a8e497520ff7e5a4aaaea555418",
+  "notes": "two-way ANOVA (Test 17.1.2), crop inlined; script.sas is the original, autoexec.sas adds libname c and the Data/*.txt rows"
+}

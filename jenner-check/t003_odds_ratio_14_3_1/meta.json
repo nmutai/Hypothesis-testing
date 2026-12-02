@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_odds_ratio_14_3_1",
+  "source_file": "SAS/Test_14.3.1.sas",
+  "source_blob_sha": "a81a8309d91b0183f27094a412f24beba3a00ccd",
+  "source_commit": "d822c36994e00a8e497520ff7e5a4aaaea555418",
+  "notes": "large-sample odds ratio test (Test 14.3.1), malfunction inlined; script.sas is the original, autoexec.sas adds libname c and the Data/*.txt rows"
+}
