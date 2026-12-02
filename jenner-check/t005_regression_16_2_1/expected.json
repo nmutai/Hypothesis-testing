@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02T09:37:10.533868Z",
+  "_captured_run_id": "r_404e105f585f4cf6947424a7f8645ecc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.STUDENTS has 20 observations and 4 variables.",
+    "NOTE: The data set WORK.REG has 20 observations and 5 variables.",
+    "NOTE: PROC REG data=WORK.REG",
+    "NOTE: PROC REG: processed 1 job(s) in batch"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

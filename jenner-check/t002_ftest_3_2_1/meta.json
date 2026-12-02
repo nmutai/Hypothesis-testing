@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ftest_3_2_1",
+  "source_file": "SAS/Test_3.2.1.sas",
+  "source_blob_sha": "1360b1f24eb98d63df4d225b59ae7f23c6913809",
+  "source_commit": "d822c36994e00a8e497520ff7e5a4aaaea555418",
+  "notes": "two-sample t/F-test on variances (Test 3.2.1), blood_pressure inlined; script.sas is the original, autoexec.sas adds libname c and the Data/*.txt rows"
+}

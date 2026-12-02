@@ -1,0 +1,30 @@
+                                                   The Jenner System             09:36 Wednesday, December 2, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: weight                                               
+
+                                         Number of Observations Read        20
+                                         Number of Observations Used        20
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                   2  1391.20481  695.60241      5.29    0.0164
+                          Error                  17  2235.79519  131.51736                    
+                          Corrected Total        19  3627.00000                               
+
+                               Root MSE            11.46810    R-Square            0.3836
+                               Dependent Mean      65.50000    Adj R-Sq            0.3110
+                               Coeff Var           17.50855
+
+                                                  Parameter Estimates                        
+
+                           Variable         DF   Estimate  Standard Error   t Value  Pr > |t|
+                           ---------  --------  ---------  --------------  --------  --------
+                           Intercept         1  -44.10291        39.97051     -1.10    0.2852
+                           height            1    0.64182         0.22489      2.85    0.0110
+                           s                 1   -2.60868         5.46554     -0.48    0.6392
+

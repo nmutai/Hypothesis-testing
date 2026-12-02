@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ztest_2_1_1",
+  "source_file": "SAS/Test_2.1.1.sas",
+  "source_blob_sha": "a5ca7c9594f4a1edb4a97b0461d77b0baa376752",
+  "source_commit": "d822c36994e00a8e497520ff7e5a4aaaea555418",
+  "notes": "z-test on a mean (Test 2.1.1) with blood_pressure inlined in the autoexec; script.sas is the original, autoexec.sas adds libname c and the Data/*.txt rows"
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_grubbs_15_1_1",
+  "source_file": "SAS/Test_15.1.1.sas",
+  "source_blob_sha": "227038b95bf0e444a9e328a0bfccd799debf4186",
+  "source_commit": "d822c36994e00a8e497520ff7e5a4aaaea555418",
+  "notes": "Grubbs' outlier test (Test 15.1.1), students inlined; script.sas is the original, autoexec.sas adds libname c and the Data/*.txt rows"
+}

@@ -1,0 +1,93 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname c '.';
+NOTE: Library C assigned path=..
+3          /* Data/students.txt from this repo, inlined so the bundle is self-contained */
+4          data c.students;
+5           infile datalines dsd truncover;
+6           input no height weight sex;
+7           datalines;
+28         ;
+29         run;
+NOTE: DATA C.STUDENTS
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set C.STUDENTS has 20 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30         data students; set c.students; run;
+NOTE: DATA WORK.STUDENTS
+
+
+NOTE: There were 20 observations read from the data set C.STUDENTS.
+NOTE: The data set WORK.STUDENTS has 20 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32         *************************************************;
+33         * Statistical Hypothesis Testing with SAS and R *;
+34         * by Dirk Taeger and Sonja Kuhnt                *;
+35         * (c) John Wiley & Sons, Ltd                    *;
+36         *                                               *;
+37         * Test 15.1.1: Grubbs' test                     *;
+38         *************************************************;
+39
+40         * Calculate basic statistics, like maximum and minimum;
+41         proc summary data=students;
+42          var height;
+43          output out=grupps n=n min=x_min max=x_max mean=x_mean std=x_std;
+44         run;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.GRUPPS has 1 observations and 7 variables.
+NOTE: PROC SUMMARY statement used.
+45
+46         data grubbs_test;
+47          set grupps;
+48          format p_value_A p_value_B p_value_C pvalue.;
+49
+50          * Calculate the test statistics;
+51          g_B=(x_max-x_mean)/x_std;
+52          g_C=(x_mean-x_min)/x_std;
+53          g_A=max(g_B,g_C);
+54
+55          * Calculate p-values;
+56          t_A=sqrt((n*(n-2)*g_A**2)/((n-1)**2-n*g_A**2));
+57          t_B=sqrt((n*(n-2)*g_B**2)/((n-1)**2-n*g_B**2));
+58          t_C=sqrt((n*(n-2)*g_C**2)/((n-1)**2-n*g_C**2));
+59
+60          p_value_A=2*n*(1-probt(t_A,n-2));
+61          p_value_B=n*(1-probt(t_B,n-2));
+62          p_value_C=n*(1-probt(t_C,n-2));
+63         run;
+NOTE: DATA WORK.GRUBBS_TEST
+
+
+NOTE: There were 1 observations read from the data set WORK.GRUPPS.
+NOTE: The data set WORK.GRUBBS_TEST has 1 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+64
+65         * Output results;
+66         proc print split='*' noobs;
+67          var g_A  p_value_A g_B p_value_B g_C p_value_C;
+68          label g_A='Test Statistic g_A*------------------'
+69                p_value_A='p-value A*---------'
+70                g_B='Test Statistic g_B*------------------'
+71         	   p_value_B='p-value B*---------'
+72         	   g_C='Test Statistic g_C*------------------'
+73         	   p_value_C='p-value C*---------';
+74          title 'Grubbs'' Test';
+75         run;
+NOTE: PROC PRINT data=WORK.GRUBBS_TEST
+
+NOTE: PROC PRINT completed: 1 observations printed, 6 variables
+
+NOTE: There were 1 observations read from the data set WORK.GRUBBS_TEST.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+76

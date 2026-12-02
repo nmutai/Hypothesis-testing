@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_corr_7_1_1",
+  "source_file": "SAS/Test 7.1.1.sas",
+  "source_blob_sha": "6682dff3b4663acb346eee5a2e831f09597dc116",
+  "source_commit": "d822c36994e00a8e497520ff7e5a4aaaea555418",
+  "notes": "correlation tests (Test 7.1.1), students inlined; script.sas is the original, autoexec.sas adds libname c and the Data/*.txt rows"
+}

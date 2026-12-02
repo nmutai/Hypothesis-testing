@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02T09:37:10.525939Z",
+  "_captured_run_id": "r_26ca999275f444f883449a209de8e4fd",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.BLOOD_PRESSURE has 55 observations and 3 variables.",
+    "NOTE: PROC MEANS",
+    "NOTE: PROC MEANS statement used.",
+    "NOTE: The data set WORK.ZTEST02 has 1 observations and 10 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

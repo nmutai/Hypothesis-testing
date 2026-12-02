@@ -1,0 +1,167 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname c '.';
+NOTE: Library C assigned path=..
+3          /* Data/blood_pressure.txt from this repo, inlined so the bundle is self-contained */
+4          data c.blood_pressure;
+5           infile datalines dsd truncover;
+6           input no status mmhg;
+7           datalines;
+63         ;
+64         run;
+NOTE: DATA C.BLOOD_PRESSURE
+
+NOTE: Processing inline DATALINES (55 lines)
+
+NOTE: The data set C.BLOOD_PRESSURE has 55 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+65         data blood_pressure; set c.blood_pressure; run;
+NOTE: DATA WORK.BLOOD_PRESSURE
+
+
+NOTE: There were 55 observations read from the data set C.BLOOD_PRESSURE.
+NOTE: The data set WORK.BLOOD_PRESSURE has 55 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66
+67         *****************************************************************;
+68         * Statistical Hypothesis Testing with SAS and R                 *;
+69         * by Dirk Taeger and Sonja Kuhnt                                *;
+70         * (c) John Wiley & Sons, Ltd                                    *;
+71         *                                                               *;
+72         * Test 3.2.1: Two-sample F-test on variances of two Populations *;
+73         *****************************************************************;
+74
+75         *** Variant 1 ***;
+76         * Only for hypothesis (A);
+77         proc ttest data=blood_pressure h0=0 sides=2;
+78          class status;
+79          var mmhg;
+80         run;
+NOTE: PROC TTEST data=WORK.BLOOD_PRESSURE
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+81
+82         *** Variant 2 ***;
+83         * For hypotheses (A),(B), and (C);
+84         * Calculate the two standard deviations and sample size;
+85         proc means data=blood_pressure std;
+86          var mmhg;
+87          by status;
+88          output out=ftest01 std=stdvalue n=n_total;
+89         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.FTEST01 has 2 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+90
+91         * Output the std in two different datasets;
+92         data ftest02 ftest03;;
+93          set ftest01;
+94          if status=0 then output ftest02;
+95          if status=1 then output ftest03;
+96         run;
+NOTE: DATA WORK.FTEST02 WORK.FTEST03
+
+NOTE: Multi-output DATA step splits stream into: ftest02 ftest03
+
+NOTE: There were 2 observations read from the data set WORK.FTEST01.
+NOTE: The data set WORK.FTEST02 has 1 observations and 5 variables.
+NOTE: The data set WORK.FTEST03 has 1 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+97
+98         * Rename std and sample size of the subjects with status=0;
+99         data ftest02;
+100         set ftest02;
+101         rename stdvalue=std_status0
+102                n_total=n_status0;
+103        run;
+NOTE: DATA WORK.FTEST02
+
+
+NOTE: There were 1 observations read from the data set WORK.FTEST02.
+NOTE: The data set WORK.FTEST02 has 1 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+104
+105        * Rename std and sample size of subjects with status=1;
+106        data ftest03;
+107         set ftest03;
+108         rename stdvalue=std_status1
+109                n_total=n_status1;
+110        run;
+NOTE: DATA WORK.FTEST03
+
+
+NOTE: There were 1 observations read from the data set WORK.FTEST03.
+NOTE: The data set WORK.FTEST03 has 1 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+111
+112        * Calculate test statistic p-values;
+113        data ftest04;
+114         merge ftest02 ftest03;
+115         format p_value_A p_value_B p_value_C pvalue.;
+116
+117        *Calculate numerator and denominator of the F-statistic;
+118         std_num=max(std_status0,std_status1);
+119         std_den=min(std_status0,std_status1);
+120
+121        * Calculate the appropriate degrees of freedom;
+122         if std_num=std_status0 then
+123           do;
+124            df_num=n_status0-1;
+125            df_den=n_status1-1;
+126           end;
+127          else
+128           do;
+129            df_num=n_status1-1;
+130            df_den=n_status0-1;
+131           end;
+132
+133        * Calculate the test-statistic;
+134         f=std_num**2/std_den**2;
+135
+136        * p-value for hypothesis (A);
+137         p_value_A=2*min(probf(f,df_num,df_den),1-probf(f,df_num,df_den));
+138        * p-value for hypothesis (B);
+139         p_value_B=1-probf(f,df_num,df_den);
+140        * p-value for hypothesis (C);
+141         p_value_C=probf(f,df_num,df_den);
+142
+143        run;
+NOTE: DATA WORK.FTEST04
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 1 observations read from the data set WORK.FTEST02.
+NOTE: There were 1 observations read from the data set WORK.FTEST03.
+NOTE: The data set WORK.FTEST04 has 1 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+144
+145        * Output results;
+146        proc print;
+147         var f df_num df_den p_value_A p_value_B p_value_C;
+148        run;
+NOTE: PROC PRINT data=WORK.FTEST04
+
+NOTE: PROC PRINT completed: 1 observations printed, 6 variables
+
+NOTE: There were 1 observations read from the data set WORK.FTEST04.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+149
+150
+151

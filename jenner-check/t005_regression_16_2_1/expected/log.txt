@@ -1,0 +1,63 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname c '.';
+NOTE: Library C assigned path=..
+3          /* Data/students.txt from this repo, inlined so the bundle is self-contained */
+4          data c.students;
+5           infile datalines dsd truncover;
+6           input no height weight sex;
+7           datalines;
+28         ;
+29         run;
+NOTE: DATA C.STUDENTS
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set C.STUDENTS has 20 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30         data students; set c.students; run;
+NOTE: DATA WORK.STUDENTS
+
+
+NOTE: There were 20 observations read from the data set C.STUDENTS.
+NOTE: The data set WORK.STUDENTS has 20 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32         *************************************************;
+33         * Statistical Hypothesis Testing with SAS and R *;
+34         * by Dirk Taeger and Sonja Kuhnt                *;
+35         * (c) John Wiley & Sons, Ltd                    *;
+36         *                                               *;
+37         * Test 16.2.1: Test on an individual regression *;
+38         *              coefficient                      *;
+39         *************************************************;
+40
+41         * Create a dummy variable for sex with reference male;
+42         data reg;
+43          set students;
+44          if sex=1 then s=0;
+45          if sex=2 then s=1;
+46         run;
+NOTE: DATA WORK.REG
+
+
+NOTE: There were 20 observations read from the data set WORK.STUDENTS.
+NOTE: The data set WORK.REG has 20 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47
+48         * Perform linear regression;
+49         proc reg data=reg;
+50          model weight=height s;
+51         run;
+52         quit;
+NOTE: PROC REG data=WORK.REG
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
